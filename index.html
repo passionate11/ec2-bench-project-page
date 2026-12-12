@@ -20,7 +20,7 @@
     <meta property="og:url" content="https://passionate11.github.io/ec2-bench-project-page/">
     <meta property="og:image" content="https://passionate11.github.io/ec2-bench-project-page/assets/figures/fig1-overview.png">
     <meta name="twitter:image" content="https://passionate11.github.io/ec2-bench-project-page/assets/figures/fig1-overview.png">
-    <title>EC²-Bench (EC2-Bench) · Empowering Edge Agents: Edge-Cloud Collaboration in LLM Agent Execution</title>
+    <title>EC²-Bench (EC2-Bench): Edge-Cloud Collaboration Benchmark for Agents</title>
     <!-- Google Scholar (Highwire Press) tags -->
     <meta name="citation_title" content="Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution">
     <meta name="citation_author" content="Huang, Pengcheng">
@@ -43,14 +43,22 @@
           "@id": "https://arxiv.org/abs/2610.17816",
           "headline": "Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution",
           "alternativeHeadline": "EC2-Bench: edge-cloud collaboration benchmark for long-horizon LLM agents",
-          "description": "EC2-Bench is a benchmark for edge-cloud collaboration in long-horizon LLM agents, jointly measuring task performance, resource usage and privacy exposure. It pairs 128 executable digital-workspace tasks (100 with fine-grained sensitivity annotations) with a unified OpenClaw execution and evaluation environment, and studies four collaboration strategies: query routing, per-step routing, edge-controlled delegation and edge-controlled advisory.",
+          "description": "EC2-Bench is a benchmark for edge-cloud collaboration in long-horizon LLM agents, jointly measuring task performance, resource usage and privacy exposure. It pairs 128 executable digital-workspace tasks (100 with fine-grained sensitivity annotations covering 3,385 units) with a unified OpenClaw execution and evaluation environment, and studies four collaboration strategies: query routing, per-step routing, edge-controlled delegation and edge-controlled advisory.",
           "datePublished": "2026-10-13",
           "url": "https://passionate11.github.io/ec2-bench-project-page/",
+          "mainEntityOfPage": "https://passionate11.github.io/ec2-bench-project-page/",
           "sameAs": ["https://arxiv.org/abs/2610.17816", "https://huggingface.co/papers/2610.17816"],
+          "subjectOf": [
+            {
+              "@type": "WebPage",
+              "name": "EC²-Bench One-Page Reproducible Evaluation Protocol",
+              "url": "https://passionate11.github.io/ec2-bench-protocol/"
+            }
+          ],
           "image": "https://passionate11.github.io/ec2-bench-project-page/assets/figures/fig1-overview.png",
           "keywords": ["EC2-Bench", "edge-cloud collaboration", "LLM agents", "long-horizon agents", "on-device LLM", "LLM routing", "privacy exposure", "agent benchmark", "OpenClaw"],
           "author": [
-            {"@type": "Person", "name": "Pengcheng Huang"},
+            {"@type": "Person", "@id": "https://passionate11.github.io/#person", "name": "Pengcheng Huang", "url": "https://passionate11.github.io/"},
             {"@type": "Person", "name": "Zhenghao Liu"},
             {"@type": "Person", "name": "Shixin Ren"},
             {"@type": "Person", "name": "Shi Yu"},
@@ -68,12 +76,29 @@
           "alternateName": ["EC²-Bench", "Edge-Cloud Collaborative Agent Benchmark"],
           "description": "EC2-Bench is a benchmark for edge-cloud collaboration in long-horizon LLM agents, jointly measuring task performance, resource usage and privacy exposure. It contains 128 executable digital-workspace agent tasks in English and Chinese across six categories, 100 of them with fine-grained privacy annotations (3,385 sensitivity units), a prebuilt OpenClaw Docker environment, and graders.",
           "url": "https://huggingface.co/datasets/chengpingan/EC2-Bench",
-          "sameAs": ["https://github.com/OpenBMB/EC2-Bench", "https://passionate11.github.io/ec2-bench-project-page/"],
+          "mainEntityOfPage": "https://passionate11.github.io/ec2-bench-project-page/",
           "license": "https://opensource.org/licenses/MIT",
           "isAccessibleForFree": true,
           "inLanguage": ["en", "zh"],
           "keywords": ["edge-cloud collaboration", "LLM agents", "agent benchmark", "privacy", "LLM routing", "OpenClaw"],
           "creator": {"@type": "Organization", "name": "OpenBMB", "url": "https://github.com/OpenBMB"}
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://github.com/OpenBMB/EC2-Bench",
+          "name": "OpenBMB/EC2-Bench",
+          "codeRepository": "https://github.com/OpenBMB/EC2-Bench",
+          "url": "https://github.com/OpenBMB/EC2-Bench",
+          "license": "https://opensource.org/licenses/MIT",
+          "citation": {"@id": "https://arxiv.org/abs/2610.17816"}
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing",
+          "name": "EC²-Bench Interactive Edge-Cloud Agent Routing Explorer",
+          "url": "https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing",
+          "about": {"@id": "https://arxiv.org/abs/2610.17816"},
+          "applicationCategory": "EducationalApplication"
         }
       ]
     }
@@ -82,7 +107,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/styles.css?v=20261018-seo1">
+    <link rel="stylesheet" href="assets/styles.css?v=20261212">
     <script>
       (function () {
         var saved = null;
@@ -132,6 +157,8 @@
           <a href="#benchmark" data-i18n="nav.benchmark">Benchmark</a>
           <a href="#results" data-i18n="nav.results">Results</a>
           <a href="#findings" data-i18n="nav.findings">Findings</a>
+          <a href="#faq">FAQ</a>
+          <a href="#zh-overview">中文导读</a>
         </nav>
         <button class="lang-toggle" type="button" id="lang-toggle" aria-label="切换语言 / Switch language">
           <svg class="ic" aria-hidden="true"><use href="#ic-globe"/></svg><span id="lang-toggle-label">中文</span>
@@ -162,6 +189,12 @@
               </a>
               <a class="btn" href="https://huggingface.co/datasets/chengpingan/EC2-Bench" target="_blank" rel="noopener">
                 <svg class="ic" aria-hidden="true"><use href="#ic-folder"/></svg><span data-i18n="hero.btnData">Dataset</span>
+              </a>
+              <a class="btn" href="https://passionate11.github.io/ec2-bench-protocol/" target="_blank" rel="noopener">
+                <svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg><span>Protocol</span>
+              </a>
+              <a class="btn" href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing" target="_blank" rel="noopener">
+                <svg class="ic" aria-hidden="true"><use href="#ic-route"/></svg><span>HF Space</span>
               </a>
               <a class="btn" href="#results">
                 <svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg><span data-i18n="hero.btnResults">Results</span>
@@ -597,7 +630,8 @@
             </p>
             <p class="section-lede">
               For a comparison of query routing, per-step routing, delegation and advisory with the same task suite,
-              see <a href="https://arxiv.org/html/2610.17816v2#S5.T2">EC²-Bench Table 2</a>.
+              see <a href="https://arxiv.org/html/2610.17816v2#S5.T2">EC²-Bench Table 2</a> and the
+              <a href="https://passionate11.github.io/ec2-bench-protocol/">one-page reproducible evaluation protocol</a>.
               Its <a href="https://arxiv.org/html/2610.17816v2#S4.SS2">privacy exposure metric</a> counts the share of
               annotated sensitive information visible to the cloud over the execution trajectory. The paper measures
               exposure on 100 annotated tasks and reports task performance on the full 128-task suite.
@@ -606,8 +640,60 @@
         </div>
       </section>
 
+      <!-- ============================ FAQ ============================ -->
+      <section id="faq" class="section section-soft" lang="en" aria-labelledby="faq-title">
+        <div class="content-shell">
+          <div class="section-head">
+            <span class="kicker">FAQ</span>
+            <h2 id="faq-title">Frequently asked questions</h2>
+          </div>
+          <div class="faq-grid">
+            <article class="faq-card">
+              <h3>1. How does EC²-Bench differ from one-shot LLM routers like RouteLLM or RouterBench?</h3>
+              <p>Single-turn routing benchmarks decide once per query and omit multi-step trajectory side effects. EC²-Bench evaluates <strong>128 executable digital-workspace tasks</strong> in OpenClaw across four interleaved collaboration strategies—Query Routing, Per-step Routing, Edge-controlled Delegation, and Edge-controlled Advisory—jointly reporting task completion, Pass³, cloud cost, edge FLOPs, and trajectory-level privacy exposure.</p>
+            </article>
+            <article class="faq-card">
+              <h3>2. What do the main Table 2 numbers show for Qwen3.5-9B + GLM-5.3?</h3>
+              <p>Standalone anchors are <strong>39.12%</strong> completion for edge-only (Qwen3.5-9B) and <strong>82.70%</strong> completion at <strong>$56.42</strong> cloud cost for cloud-only (GLM-5.3). Edge-controlled Advisory reaches <strong>60.46%</strong> completion (<code>60.46 / 82.70 ≈ 73.1%</code> of cloud-only completion) at <strong>$8.73</strong> cloud cost (<code>8.73 / 56.42 ≈ 15.5%</code> of cloud-only cloud cost, excluding edge compute) with 45.46% exposure. Edge-controlled Delegation achieves 52.88% completion at $3.01 cloud cost and 16.45% exposure; Per-step Routing costs less than Query Routing ($6.07 vs. $9.33) yet exposes more (27.52% vs. 12.59%). See the <a href="https://passionate11.github.io/ec2-bench-protocol/">reproducible evaluation protocol</a>.</p>
+            </article>
+            <article class="faq-card">
+              <h3>3. How are privacy exposure and Pass³ defined?</h3>
+              <p>Of the 128 executable tasks, <strong>100 tasks</strong> carry privacy annotations spanning <strong>3,385 sensitive information units</strong> (the 28 unannotated tasks are recorded as <code>NA</code>, and repeated disclosure of the same unit within a trajectory is counted once). Each configuration is evaluated over 3 runs per task, and <strong>Pass³</strong> requires completion score strictly <strong>&gt; 0.7</strong> on <em>all three</em> runs (an exact 0.7 does not pass).</p>
+            </article>
+            <article class="faq-card">
+              <h3>4. How does the preferred collaboration strategy change as edge models scale up?</h3>
+              <p>Weak edge models (Qwen3.5-2B) rely on externally routed cloud execution (Per-step Routing 39.97% vs. Edge-controlled Advisory 14.75%). As edge capability increases through Qwen3.5-9B/27B to Qwen3.7-Plus (76.84%), completion gaps across strategies shrink from 25.22 to 3.67 points, whereas privacy exposure differences stay wide (up to 66.23 points), and the strongest mode shifts from external routing toward edge-controlled cloud advisory.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 中文导读 ============================ -->
+      <section id="zh-overview" class="section" lang="zh-CN" aria-labelledby="zh-overview-title">
+        <div class="content-shell">
+          <div class="section-head">
+            <span class="kicker">中文导读</span>
+            <h2 id="zh-overview-title">核心问题、评测口径与主要发现</h2>
+          </div>
+          <div class="zh-overview-card">
+            <p><strong>EC²-Bench（EC2-Bench）</strong>（论文：<em>Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution</em>，<a href="https://arxiv.org/abs/2610.17816" target="_blank" rel="noopener">arXiv:2610.17816</a>）是面向长程大模型智能体端云协同的系统评测基准与实证研究。不同于单轮问答路由，长程工作区任务中云端参与会贯穿多步轨迹并持续影响后续动作、API 费用与本地数据外发。</p>
+            <ul>
+              <li><strong>基准与严格分母口径</strong>：基于 OpenClaw 统一环境构建 <strong>128 个可执行中英数字工作区任务</strong>，其中 <strong>100 个任务</strong>带细粒度隐私标注（共 <strong>3,385 个敏感信息单元</strong>，未标注的 28 题记为 <code>NA</code>，同一敏感单元在同一轨迹中多步披露只计一次）。每组配置每题运行 3 次，<strong>Pass³</strong> 要求三次完成分均严格 <strong>&gt; 0.7</strong>（恰好 0.7 不通过）。</li>
+              <li><strong>表 2 核心实测数字（Qwen3.5-9B + GLM-5.3）</strong>：纯端锚点完成度为 <code>39.12%</code>，纯云锚点完成度为 <code>82.70%</code>（云费用 <code>$56.42</code>）。四种协同模式中，端侧主导云端咨询（Edge-controlled Advisory）达到 <strong>60.46%</strong> 完成度（约为纯云完成度的 <code>73.1%</code>），云端费用为 <strong>$8.73</strong>（约为纯云费用的 <code>15.5%</code>，不含端侧算力），隐私暴露率为 <code>45.46%</code>；端侧委派（Delegation）为 <code>52.88%</code> / <code>$3.01</code> / <code>16.45%</code>；按步路由虽比整题路由更省云费（<code>$6.07</code> vs. <code>$9.33</code>），隐私暴露却更高（<code>27.52%</code> vs. <code>12.59%</code>）。</li>
+              <li><strong>随端侧能力提升的演变规律</strong>：随着端模型从 Qwen3.5-2B 提升至 Qwen3.7-Plus，各协同策略之间的完成度差距从 <code>25.22</code> 分收敛到 <code>3.67</code> 分，但隐私暴露差距仍高达 <code>66.23</code> 分；最优协同范式由外部路由与云端直接执行转向<strong>端侧主导的云端咨询</strong>。</li>
+            </ul>
+            <p class="zh-links">
+              <a href="https://passionate11.github.io/ec2-bench-protocol/" target="_blank" rel="noopener">一页可复现评测协议</a> ·
+              <a href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing" target="_blank" rel="noopener">交互式路由对照 (HF Space)</a> ·
+              <a href="https://github.com/OpenBMB/EC2-Bench" target="_blank" rel="noopener">GitHub 代码与 Runner</a> ·
+              <a href="https://huggingface.co/datasets/chengpingan/EC2-Bench" target="_blank" rel="noopener">Hugging Face 数据集</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- ============================ RESOURCES + CITATION ============================ -->
-      <section id="resources" class="section">
+      <section id="resources" class="section section-soft">
         <div class="content-shell">
           <div class="section-head">
             <span class="kicker" data-i18n="res.kicker">Resources &amp; Citation</span>
@@ -630,6 +716,22 @@
                 </div>
                 <p data-i18n="res.c3p">Task index, workspace tarball, and the prebuilt OpenClaw Docker image.</p>
                 <span class="res-go">huggingface.co/datasets/chengpingan/EC2-Bench <svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></span>
+              </a>
+              <a class="resource-card" href="https://passionate11.github.io/ec2-bench-protocol/" target="_blank" rel="noopener">
+                <div class="res-head">
+                  <span class="res-icon"><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg></span>
+                  <h3>One-Page Reproducible Protocol</h3>
+                </div>
+                <p>Author-reported Table 2 baselines, budget/exposure/FLOPs selection rules, 16-field submission schema, and 3-tier verification levels.</p>
+                <span class="res-go">passionate11.github.io/ec2-bench-protocol <svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></span>
+              </a>
+              <a class="resource-card" href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing" target="_blank" rel="noopener">
+                <div class="res-head">
+                  <span class="res-icon"><svg class="ic" aria-hidden="true"><use href="#ic-route"/></svg></span>
+                  <h3>Interactive Routing Explorer</h3>
+                </div>
+                <p>Interactive Hugging Face Space comparing query routing, per-step routing, delegation, and cloud advisory trade-offs.</p>
+                <span class="res-go">huggingface.co/spaces/chengpingan/edge-cloud-agent-routing <svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></span>
               </a>
               <a class="resource-card" href="https://arxiv.org/abs/2610.17816" target="_blank" rel="noopener">
                 <div class="res-head">
@@ -700,6 +802,10 @@
           <a href="#benchmark" data-i18n="nav.benchmark">Benchmark</a>
           <a href="#results" data-i18n="nav.results">Results</a>
           <a href="#findings" data-i18n="nav.findings">Findings</a>
+          <a href="#faq">FAQ</a>
+          <a href="#zh-overview">中文导读</a>
+          <a href="https://passionate11.github.io/ec2-bench-protocol/" target="_blank" rel="noopener">Protocol</a>
+          <a href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing" target="_blank" rel="noopener">HF Space</a>
           <a href="https://github.com/OpenBMB/EC2-Bench" target="_blank" rel="noopener">GitHub</a>
         </nav>
       </div>

@@ -657,3 +657,60 @@ footer { border-top: 1px solid var(--line); padding: 36px 0; background: var(--b
 .results-table tbody td { padding: 7px 12px; font-size: 13.5px; color: var(--ink-soft); white-space: nowrap; }
 .results-table tr.grp td { background: var(--bg-soft); color: var(--ink); font-weight: 700; font-size: 12.5px; text-align: left; }
 .results-table td.ind { padding-left: 26px; }
+
+/* FAQ & Chinese overview */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.faq-card,
+.zh-overview-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.faq-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.faq-card p,
+.zh-overview-card p,
+.zh-overview-card li {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.zh-overview-card ul {
+  margin: 14px 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+}
+.zh-overview-card code,
+.faq-card code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.zh-links {
+  margin-top: 14px !important;
+  font-weight: 500;
+}
+.zh-links a,
+.faq-card a,
+.zh-overview-card a {
+  color: var(--brand-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 780px) {
+  .faq-grid { grid-template-columns: 1fr; }
+}

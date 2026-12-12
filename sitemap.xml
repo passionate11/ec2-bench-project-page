@@ -2,10 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://passionate11.github.io/ec2-bench-project-page/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://passionate11.github.io/ec2-bench-project-page/llms.txt</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://passionate11.github.io/ec2-bench-project-page/paper.pdf</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>
