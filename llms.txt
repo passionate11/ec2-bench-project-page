@@ -11,14 +11,24 @@ Key findings (author-reported Table 2):
 - Stronger edges close the performance gap, not the privacy gap: the best collaborative configuration rises from 39.97 (2B) to 76.84 (Qwen3.7-Plus), approaching cloud-only 82.70; across strategies, completion differs by only 3.67 points with Qwen3.7-Plus (down from 25.22 at 2B) while privacy exposure differs by 66.23 points.
 - The best collaboration mode shifts with edge capability: weak edges gain most from external routing and direct cloud execution, stronger edges from edge-controlled invocation and cloud advisory. Two edge-side abilities matter: deciding when to invoke the cloud, and following cloud guidance.
 
+## Quickstart (Without OpenClaw or With OpenClaw)
+
+- One-click Colab notebook (zero local setup): https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb
+- Path A — OpenClaw-free pure-Python `simple_agent/` loop (supports all 6 EC²-Bench strategies with identical transcript, audit, and grader schemas):
+  - 30-second zero-cost local smoke test (no Docker, no OpenClaw, no API key): `git clone https://github.com/OpenBMB/EC2-Bench.git && cd EC2-Bench && pip install -e ".[eval]" && python scripts/run.py delegation --backend simple --runtime local --mock --task-filter '^EC2Bench_task_28_' --repeat 1` (or pure-stdlib `ec2-simple-agent --task-file tasks/EC2Bench/EC2Bench_task_28_spreadsheet_summary.md --mode delegation --workspace ./tmp_ws --output-dir ./tmp_out --mock` after `pip install -e .`)
+  - 3-line live Edge/Cloud run with Ollama / vLLM / SGLang / OpenAI: `EDGE_BASE_URL=http://localhost:11434/v1 EDGE_MODEL=qwen3:8b CLOUD_BASE_URL=https://api.openai.com/v1 CLOUD_MODEL=gpt-4o CLOUD_API_KEY="sk-..." python -m simple_agent.cli --task-file tasks/EC2Bench/EC2Bench_task_28_spreadsheet_summary.md --mode advisory --workspace ./tmp_ws --output-dir ./tmp_out`
+  - Lightweight pure-Python Docker (no Node.js / OpenClaw): `docker build -f runtime/Dockerfile.simple -t ec2-bench-simple:latest .` then `DOCKER_IMAGE=ec2-bench-simple:latest python scripts/run.py advisory --backend simple --runtime docker --data-root ./ec2bench-data --task-filter '^EC2Bench_task_28_' --repeat 1`
+- Path B — Paper-exact OpenClaw runtime (default `--backend openclaw` with `runtime/Dockerfile`): reproduces Tables 2 & 11 verbatim.
+
 ## Links
 
 - [Paper (arXiv 2610.17816)](https://arxiv.org/abs/2610.17816): full paper
+- [One-Click Quickstart Notebook (Colab)](https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb): Pareto frontiers and live 6-mode `simple_agent` demo
 - [One-Page Reproducible Evaluation Protocol](https://passionate11.github.io/ec2-bench-protocol/): Table 2 baselines, constrained selection answer key, 16-field submission schema, 100/128 privacy denominator, Pass³ > 0.7 threshold, and 3-tier verification levels
 - [Interactive Routing Explorer (Hugging Face Space)](https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing): compare strategies and trade-offs interactively
-- [Code (GitHub)](https://github.com/OpenBMB/EC2-Bench): tasks, graders, evaluation harness, leaderboard
-- [Dataset (Hugging Face)](https://huggingface.co/datasets/chengpingan/EC2-Bench): task index, workspaces, prebuilt Docker image
-- [Project page](https://passionate11.github.io/ec2-bench-project-page/): overview, figures, main results table, FAQ, Chinese overview
+- [Code (GitHub)](https://github.com/OpenBMB/EC2-Bench): tasks, graders, `simple_agent/` loop, OpenClaw evaluation harness, leaderboard
+- [Dataset (Hugging Face / Zenodo / ModelScope / Kaggle)](https://huggingface.co/datasets/chengpingan/EC2-Bench): task index, workspaces, prebuilt Docker image (Zenodo DOI 10.5281/zenodo.25407564, ModelScope & Kaggle mirrors available)
+- [Project page](https://passionate11.github.io/ec2-bench-project-page/): overview, quickstart without OpenClaw, figures, main results table, FAQ, Chinese overview
 
 ## Citation
 

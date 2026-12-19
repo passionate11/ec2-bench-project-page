@@ -12,6 +12,7 @@
 let currentLang = document.documentElement.getAttribute("data-lang") || "en";
 
 const I18N_ZH = {
+  "nav.quickstart": "快速复现",
   "nav.problem": "动机",
   "nav.benchmark": "基准",
   "nav.strategies": "策略",
@@ -29,6 +30,7 @@ const I18N_ZH = {
   "hero.s4": "协同策略",
   "hero.note": `端侧模型：Qwen3.5-2B / 9B / 27B、Qwen3.7-Plus · 云端模型：GLM-5.3 · 智能体框架：OpenClaw`,
   "hero.btnCode": "代码",
+  "hero.btnColab": "Colab 一键运行",
   "hero.btnPaper": "论文",
   "hero.btnData": "数据集",
   "hero.btnResults": "主实验",
@@ -46,6 +48,20 @@ const I18N_ZH = {
   "takeaways.c4h": "两项端侧能力是关键",
   "takeaways.c4p": `一是知道<strong>何时调用</strong>云端（端侧控制委托比相同调用率的随机调用基线最多高 +4.4）；二是<strong>用好云端的指导</strong>（指令遵循训练使建议模式下的完成度从 24.8 提升到 28.8）。`,
 
+  "qs.kicker": "30 秒快速复现 · 免装 OpenClaw",
+  "qs.h2": "无需 OpenClaw 一键开跑（轻量 Simple Agent Loop）。",
+  "qs.lede": `不想折腾 Node.js 或 OpenClaw？使用内置纯 Python <code>simple_agent/</code> 后端（<code>--backend simple</code>），30 秒内即可完成本地零成本冒烟测试，或直接接入 <strong>Ollama / vLLM / SGLang / OpenAI</strong>。完整支持<strong>全部 6 种 EC²-Bench 协同策略</strong>，并输出与论文默认 <code>--backend openclaw</code> 完全一致的轨迹、审计与评测格式。`,
+  "qs.repo": "GitHub 快速开始 &rarr;",
+  "qs.proto": "一页评测协议 &rarr;",
+  "qs.c1tag": "路径 A2 · 零成本 · 免 Docker",
+  "qs.c1h": "30 秒本地零成本冒烟测试",
+  "qs.c1note": `无需 Docker、无需 OpenClaw、无需 API Key。若需零第三方依赖（仅 <code>pip install -e .</code> 纯标准库），直接运行 <code>ec2-simple-agent --task-file tasks/EC2Bench/EC2Bench_task_28_spreadsheet_summary.md --mode delegation --workspace ./tmp_ws --output-dir ./tmp_out --mock</code>。`,
+  "qs.c2tag": "路径 A3 · 任意 OpenAI 兼容接口",
+  "qs.c2h": "3 行命令实跑端云协同（Ollama / OpenAI）",
+  "qs.c2note": `支持 Ollama、vLLM、SGLang、OpenAI 与 OpenRouter，无需修改 JSON 配置；批量评测工作区可直接使用 <code>scripts/run.py advisory --backend simple --runtime local --data-root ./ec2bench-data</code>。`,
+  "qs.c3tag": "路径 A4 · 轻量纯 Python 容器（约 1/10 体积）",
+  "qs.c3h": "轻量纯 Python Docker（<code>Dockerfile.simple</code>）",
+  "qs.c3note": `无 Node.js 与 OpenClaw 依赖的轻量隔离容器；如需严格复现论文表 2 / 表 11 的 OpenClaw 环境，使用默认 <code>--backend openclaw</code> 与 <code>runtime/Dockerfile</code>。`,
 
   "problem.kicker": "动机",
   "problem.h2": "从一次性路由，到穿插于轨迹的协同。",
@@ -285,7 +301,7 @@ function bindActiveNavigation() {
    because the hiding rule only applies to .reveal (added here) under html.js-reveal. */
 function setupReveal() {
   const selectors = [
-    ".section-head", ".tldr-card", ".hstat", ".compare-shell", ".axis-card",
+    ".section-head", ".tldr-card", ".qs-card", ".hstat", ".compare-shell", ".axis-card",
     ".taxonomy", ".problem-card", ".rq-items li", ".strategy-col", ".rq-row",
     ".findings-footnote", ".wide-figure",
     ".resource-card", ".citation-card", ".authors-block"
